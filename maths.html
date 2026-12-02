@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA | Maths Question Bank</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#10233c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#60a5fa}
+a{color:#60a5fa;text-decoration:none}
+main{padding:22px;max-width:850px;margin:auto}
+h1{text-align:center}
+.subtitle{text-align:center;color:#b9c8dc;line-height:1.6}
+.panel{background:#12233a;padding:20px;border-radius:13px;margin:20px 0}
+label{display:block;margin:15px 0 8px}
+select{width:100%;padding:13px;background:#07111f;color:white;border:1px solid #40536d;border-radius:8px;font-size:15px}
+button{background:#2563eb;color:white;border:0;padding:12px 18px;border-radius:8px;margin-top:12px;cursor:pointer;font-weight:bold}
+.question{background:#172d49;padding:18px;border-radius:10px;margin:15px 0}
+.question p{line-height:1.6}
+.answer{display:none;background:#0b192b;padding:14px;border-radius:8px;color:#b9d8ff;line-height:1.7;margin-top:12px}
+.tag{color:#60a5fa;font-size:13px}
+footer{text-align:center;padding:25px;color:#9aabc1}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NEXORA.</div>
+<a href="index.html">Home</a>
+</header>
+
+<main>
+<h1>Maths Question Bank</h1>
+<p class="subtitle">
+CBSE Class 10 | Basic & Standard<br>
+Practise questions and understand their solutions.
+</p>
+
+<div class="panel">
+<h3>Choose your course</h3>
+<label for="level">Mathematics level</label>
+<select id="level" onchange="updateLevel()">
+<option value="Basic">Maths Basic (241)</option>
+<option value="Standard">Maths Standard (041)</option>
+</select>
+
+<label for="chapter">Select chapter</label>
+<select id="chapter" onchange="showQuestions()">
+<option value="0">1. Real Numbers</option>
+<option value="1">2. Polynomials</option>
+<option value="2">3. Pair of Linear Equations in Two Variables</option>
+<option value="3">4. Quadratic Equations</option>
+<option value="4">5. Arithmetic Progressions</option>
+<option value="5">6. Triangles</option>
+<option value="6">7. Coordinate Geometry</option>
+<option value="7">8. Introduction to Trigonometry</option>
+<option value="8">9. Some Applications of Trigonometry</option>
+<option value="9">10. Circles</option>
+<option value="10">11. Areas Related to Circles</option>
+<option value="11">12. Surface Areas and Volumes</option>
+<option value="12">13. Statistics</option>
+<option value="13">14. Probability</option>
+</select>
+</div>
+
+<h2 id="chapterTitle">Real Numbers</h2>
+<div id="questions"></div>
+
+</main>
+
+<footer>
+NEXORA Learn | Technology Without Limits
+</footer>
+
+<script>
+const questionBank = {
+0: [
+{
+type:"MCQ",
+question:"Find the HCF of 26 and 91.",
+options:["A. 7","B. 13","C. 26","D. 91"],
+answer:"B. 13",
+solution:"Using Euclid's division algorithm: 91 = 26 × 3 + 13. Then 26 = 13 × 2 + 0. Therefore, HCF = 13."
+},
+{
+type:"Short Answer",
+question:"Find the HCF and LCM of 12 and 18.",
+options:[],
+answer:"HCF = 6, LCM = 36",
+solution:"Prime factorisation: 12 = 2² × 3 and 18 = 2 × 3². HCF = 2 × 3 = 6. LCM = 2² × 3² = 36."
+}
+]
+};
+
+const chapters = [
+"Real Numbers","Polynomials",
+"Pair of Linear Equations in Two Variables",
+"Quadratic Equations","Arithmetic Progressions",
+"Triangles","Coordinate Geometry",
+"Introduction to Trigonometry",
+"Some Applications of Trigonometry","Circles",
+"Areas Related to Circles","Surface Areas and Volumes",
+"Statistics","Probability"
+];
+
+function updateLevel(){
+showQuestions();
+}
+
+function showQuestions(){
+const id=document.getElementById("chapter").value;
+const level=document.getElementById("level").value;
+document.getElementById("chapterTitle").textContent=chapters[id];
+const area=document.getElementById("questions");
+const items=questionBank[id];
+
+if(!items){
+area.innerHTML='<div class="panel"><p>Question bank for this chapter is coming soon.</p><p>We will add MCQs, short answers, long answers and detailed answer keys.</p></div>';
+return;
+}
+
+area.innerHTML=items.map((q,i)=>`
+<div class="question">
+<span class="tag">${q.type} | ${level}</span>
+<p><b>Q${i+1}. ${q.question}</b></p>
+${q.options.map(o=>`<p>${o}</p>`).join("")}
+<button onclick="toggleAnswer(${i})">Show Answer & Solution</button>
+<div class="answer" id="answer${i}">
+<b>Answer:</b> ${q.answer}<br><br>
+<b>Explanation:</b> ${q.solution}
+</div>
+</div>
+`).join("");
+}
+
+function toggleAnswer(i){
+const answer=document.getElementById("answer"+i);
+answer.style.display=answer.style.display==="block"?"none":"block";
+}
+
+showQuestions();
+</script>
+
+</body>
+</html>
