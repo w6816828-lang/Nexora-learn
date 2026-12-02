@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA Learn</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#07111f;color:white}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26364b}
+.logo{font-size:25px;font-weight:bold;color:#60a5fa}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{text-align:center;padding:75px 20px 60px;background:linear-gradient(140deg,#102b50,#07111f)}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero h1 span{color:#60a5fa}
+.hero p{color:#c5d2e2;line-height:1.7;max-width:550px;margin:0 auto 25px}
+.btn{background:#2563eb;color:white;border:0;padding:13px 22px;border-radius:8px;font-weight:bold;cursor:pointer}
+section{padding:45px 6%}
+h2{text-align:center;margin-bottom:25px;font-size:27px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#12233a;border:1px solid #263e5e;padding:23px;border-radius:13px}
+.card h3{color:#60a5fa;margin-bottom:12px}
+.card p{color:#c5d2e2;line-height:1.6;font-size:14px}
+.card button{margin-top:17px}
+.login{max-width:420px;margin:auto;background:#12233a;padding:25px;border-radius:13px}
+input,select{width:100%;padding:13px;margin:9px 0;background:#07111f;color:white;border:1px solid #40536d;border-radius:7px}
+footer{text-align:center;padding:25px;color:#9caec4;border-top:1px solid #26364b}
+#message{margin-top:15px;color:#60a5fa}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">NEXORA.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#login">Login</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Learn Beyond <span>Limits.</span></h1>
+<p>Welcome to NEXORA Learn. Your learning journey starts here. Explore question banks, practise exams and improve your knowledge.</p>
+<button class="btn" onclick="document.getElementById('courses').scrollIntoView()">Explore Courses</button>
+</div>
+
+<section id="courses">
+<h2>Explore Learning</h2>
+<div class="cards">
+<div class="card">
+<h3>CBSE Class 10</h3>
+<p>Explore chapter-wise learning resources and exam preparation.</p>
+<button class="btn" onclick="chooseCourse('Class 10')">Explore</button>
+</div>
+<div class="card">
+<h3>Maths Basic</h3>
+<p>Practise CBSE Mathematics Basic questions and solutions.</p>
+<button class="btn" onclick="chooseCourse('Maths Basic')">Explore</button>
+</div>
+<div class="card">
+<h3>Maths Standard</h3>
+<p>Prepare with Standard Mathematics practice questions.</p>
+<button class="btn" onclick="chooseCourse('Maths Standard')">Explore</button>
+</div>
+<div class="card">
+<h3>Question Bank</h3>
+<p>MCQs, short answers, long answers and practice tests.</p>
+<button class="btn" onclick="chooseCourse('Question Bank')">Explore</button>
+</div>
+</div>
+<p id="message" style="text-align:center"></p>
+</section>
+
+<section id="login">
+<h2>Student / Teacher Login</h2>
+<div class="login">
+<input id="username" placeholder="Enter your name">
+<select id="role">
+<option value="Student">Student</option>
+<option value="Teacher">Teacher</option>
+</select>
+<button class="btn" style="width:100%" onclick="login()">Continue</button>
+<p id="loginMessage"></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 NEXORA Learn. All rights reserved.</p>
+<p>Technology Without Limits.</p>
+</footer>
+
+<script>
+function chooseCourse(course){
+document.getElementById('message').textContent=
+course+' selected. Learning resources coming soon!';
+}
+function login(){
+let name=document.getElementById('username').value.trim();
+let role=document.getElementById('role').value;
+if(!name){
+document.getElementById('loginMessage').textContent='Please enter your name.';
+return;
+}
+document.getElementById('loginMessage').textContent=
+'Welcome, '+name+'! Demo '+role+' access only.';
+}
+</script>
+</body>
+</html>
